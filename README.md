@@ -24,7 +24,6 @@ npx skills add hull-lang/skills
 - [`hull-lang/hull-3d`](https://github.com/hull-lang/hull-3d) — Parametric 3D solids, watertight CSG, rigid mates, GLB & STL in pure `.hull`
 - [`hull-lang/hull-physics`](https://github.com/hull-lang/hull-physics) — Deterministic 6-DOF XPBD rigid-body & cloth physics in pure `.hull`
 - [`hull-lang/hull-charts`](https://github.com/hull-lang/hull-charts) — High-Hz SDF anti-aliased WebGPU charts in pure `.hull`
-- [ambedo.ink](https://ambedo.ink) — Live multiplayer WebGPU demo built on Hull
 
 ## License
 
