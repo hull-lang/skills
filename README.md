@@ -2,6 +2,9 @@
 
 # `hull-lang/skills`
 
+> [!WARNING]
+> **Early beta — very unstable.** Hull is under active, rapid development. Skills, syntax, CLI flags, and APIs will change or break without notice. This repository is **not accepting external contributors or pull requests** yet.
+
 Portable agent skills for **[Hull](https://hull-lang.org)** — giving coding agents the exact syntax, WebGPU/Wasm engine laws, and fail-closed 3-tier verification gates needed to ship 120 Hz simulations, 3D/CAD, physics, charts, and WebGPU apps without shader bugs, CPU/GPU layout drift, or GPU resource leaks.
 
 ```sh
