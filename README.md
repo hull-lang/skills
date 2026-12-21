@@ -20,13 +20,8 @@ npx skills add hull-lang/skills
 
 ## Related Repositories
 
-- [`hull-lang/hull`](https://github.com/hull-lang/hull) — Zig 0.16 compiler, prover, offline WGSL checker, `hull vqa`, 8 targets
-- [`hull-lang/hull-sdk`](https://github.com/hull-lang/hull-sdk) — `@hull-lang/sdk` zero-dep WebGPU graph, viewport host, timers, leak guard, Solid 2 / React hooks
-- [`hull-lang/hull-vite`](https://github.com/hull-lang/hull-vite) — `@hull-lang/vite` Vite 8 plugin & `hull-vite init|types|perf|deploy` CLI
-- [`hull-lang/hull-site`](https://github.com/hull-lang/hull-site) — [`hull-lang.org`](https://hull-lang.org) live WebGPU demos & visual `/docs`
-- [`hull-lang/hull-3d`](https://github.com/hull-lang/hull-3d) — Parametric 3D solids, watertight CSG, rigid mates, GLB & STL in pure `.hull`
-- [`hull-lang/hull-physics`](https://github.com/hull-lang/hull-physics) — Deterministic 6-DOF XPBD rigid-body & cloth physics in pure `.hull`
-- [`hull-lang/hull-charts`](https://github.com/hull-lang/hull-charts) — High-Hz SDF anti-aliased WebGPU charts in pure `.hull`
+- [`hull-lang/hull`](https://github.com/hull-lang/hull) — Monorepo: Zig 0.16 compiler (`packages/`), `@hull-lang/sdk` (`js/hull-sdk`), `@hull-lang/vite` (`js/hull-vite`), and pure-`.hull` `hull-3d`, `hull-physics`, `hull-charts` (`libs/`)
+- [`hull-lang/hull-site`](https://github.com/hull-lang/hull-site) — [`hull-lang.org`](https://hull-lang.org) live WebGPU lander & visual `/docs`
 
 ## License
 
