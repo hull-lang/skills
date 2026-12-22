@@ -20,15 +20,17 @@ npx skills add hull-lang/skills
 Run before launching any browser or build deploy:
 
 ```sh
-# 1. Hull syntax, memory budgets, dimensional units, prover & layout checks (when using .hull)
+# 1. Hull syntax, memory budgets, architectural [layers], dimensional units, prover & layout checks (when using .hull)
 hull fmt --check src/*.hull
 hull check --budget src/<entry>.hull
+hull run src/<entry>.hull --rollback-check=reset:step:120:16 --reset-leak-check=reset:step
 
 # 2. Offline <5 ms WGSL validator + static fragment-cost analyzer
 hull check --wgsl --json src/shaders
 
-# 3. Generated module declarations + strict TypeScript (with @webgpu/types)
-hull-vite types && tsc --noEmit
+# 3. Generated module declarations + strict TypeScript (with @webgpu/types) + Vite dev boot smoke check
+hull-vite types --check && tsc --noEmit
+hull-vite smoke --json
 ```
 
 ### What `hull check --wgsl --json` Enforces
@@ -79,6 +81,10 @@ hull vqa --json \
 8. **SoA-to-pixel projection (`--soa=rects.json`):** Confirms entities in Wasm SoA tables rendered non-background pixels inside their projected screen rects.
 9. **Compact contact sheet (`--contact-sheet`, `--sheet-max-width`) & diff heatmap (`--heatmap`):** Packs multi-view frames + dirty crops into one inspectable PNG.
 
+### Sparse frames (`--keyframes`)
+
+The SSIM spike and sudden-pop oracles assume that frames are neighbours in time. Pass `--keyframes` when they are not (for example, one frame each second). It turns off the default `--min-ssim` limit and the sudden-pop failure, and it puts each frame in the contact sheet in full. Health, frozen-frame, aliasing and all explicit `--min-ssim` / `--max-*` limits still apply. `hull-vite capture` passes it when `--step-every` is more than 1. A keyframe PASS is not proof of smooth motion: check adjacent frames (`--step-every=1`) for that.
+
 ### Mandatory Visual Inspection Gate
 
 **Numeric PASS alone is never sufficient.** Before shipping any rendering change:
@@ -112,9 +118,14 @@ Runs headless Chrome with `--disable-gpu-vsync --disable-frame-rate-limit --run-
 | `gpu.msaaStoreViolations` | `=== 0` | MSAA `resolveTarget` pass using `storeOp: "store"` |
 | `consoleErrors` / `pageErrors` / `webgpuErrors` | `=== 0` | Runtime JS exceptions, WebGPU validation errors |
 
-### Per-Pass GPU Breakdown (`gpuPassUs`)
+### Per-Pass GPU Breakdown (`gpuPassUs`) & Leak Guard API
 
-When `p95Ms > 8.33 ms`, instrument passes with `createGpuPassTimer(device, passLabels)` (or `graph.timer` from `createGpuGraph`) in `@hull-lang/sdk` and expose `timer.getPassUs()` on the app's perf hook. Optimize the single largest `µs` pass first — never guess.
+- `installGpuLeakGuard(device)` (`@hull-lang/sdk`) returns `{ getStats(), resetFrameBaseline(), getDeltaSinceBaseline(), dispose() }`:
+  - `getStats()` — cumulative totals plus current `liveTextures`, `liveBuffers`, `bindGroupsCreated`, and `msaaStoreViolations`.
+  - `resetFrameBaseline()` + `getDeltaSinceBaseline()` — per-soak / per-frame delta (`liveTexturesDelta`, `liveBuffersDelta`, `bindGroupsCreated`, `msaaStoreViolations`).
+  - `dispose()` — idempotent; restores `device` methods when the last guard detaches.
+- When `p95Ms > 8.33 ms`, instrument passes with `createGpuPassTimer(device, passLabels)` (or `graph.timer` from `createGpuGraph`) in `@hull-lang/sdk` and expose `timer.getPassUs()` on the app's perf hook. Always call `timer.resolve(encoder)` before `encoder.finish()`, submit the command buffer (`device.queue.submit([cmd])`), and call `timer.poll()` **after** `submit()` (calling `poll()` before `submit()` throws fail-fast). Optimize the single largest `µs` pass first — never guess.
+- `hull-vite capture` automatically requests Dawn `timestamp-query` when the adapter supports it, enabling headless GPU pass timing alongside `hull vqa`.
 
 ---
 

@@ -15,7 +15,7 @@ npx skills add hull-lang/skills
 
 | Skill | Path | What It Gives Coding Agents |
 | :--- | :--- | :--- |
-| **`hull-dev`** | [skills/hull-dev/SKILL.md](skills/hull-dev/SKILL.md) | Locked `.hull` SoA syntax, `@budget`/`@unit` proofs, `@hull-lang/vite` query imports (`.hull?wasm\|gpu\|sim\|structs`, `// @hull-structs`), zero-copy `prog.simd`, and `@hull-lang/sdk` primitives (`createGpuContext`, `createGpuGraph`, `createViewportHost`, `dispatchChainedCompute`, `createHullStage`, `useHullStage`) with fixed-timestep and TBDR MSAA rules. |
+| **`hull-dev`** | [skills/hull-dev/SKILL.md](skills/hull-dev/SKILL.md) | Locked `.hull` SoA syntax, `@budget`/`@unit` proofs, `[layers]`, `@compute`/`@vertex`/`@fragment`, `@hull-lang/vite` query imports (`.hull?wasm\|canvas\|sim\|structs\|compute\|render`, `// @hull-structs`, `GPU_TABLES` column offsets), zero-copy `prog.simd`, and `@hull-lang/sdk` primitives (`createGpuContext`, `createGpuGraph`, `createViewportHost`, `dispatchChainedCompute`, `dispatchCoalescedCompute`, `createHullStage`, `useHullStage`) with fixed-timestep and TBDR MSAA rules. |
 | **`hull-verify-gpu`** | [skills/hull-verify-gpu/SKILL.md](skills/hull-verify-gpu/SKILL.md) | Ordered fail-closed verification (`Tier 0`: `<5 ms` `hull check --budget` & `hull check --wgsl --json` -> `Tier 1`: `hull vqa` pixel/SSIM/seam/tiling oracles + contact-sheet inspection -> `Tier 2`: `hull-vite perf` 120 Hz Retina soak & GPU leak gate) plus concrete anti-pattern triage. |
 
 ## Related Repositories
