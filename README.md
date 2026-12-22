@@ -16,11 +16,13 @@ npx skills add hull-lang/skills
 | Skill | Path | What It Gives Coding Agents |
 | :--- | :--- | :--- |
 | **`hull-dev`** | [skills/hull-dev/SKILL.md](skills/hull-dev/SKILL.md) | Locked `.hull` SoA syntax, `@budget`/`@unit` proofs, `[layers]`, `@compute`/`@vertex`/`@fragment`, `@hull-lang/vite` query imports (`.hull?wasm\|canvas\|sim\|structs\|compute\|render`, `// @hull-structs`, `GPU_TABLES` column offsets), zero-copy `prog.simd`, and `@hull-lang/sdk` primitives (`createGpuContext`, `createGpuGraph`, `createViewportHost`, `dispatchChainedCompute`, `dispatchCoalescedCompute`, `createHullStage`, `useHullStage`) with fixed-timestep and TBDR MSAA rules. |
+| **`hull-engine`** *(opt-in)* | [skills/hull-engine/SKILL.md](skills/hull-engine/SKILL.md) | Opt-in game engine layer (`@hull-lang/engine`): canonical `core/slab.hull` + 3D `core/physics.hull`, 5-mode `CameraRig`, 3-pass GPU frustum culling, drop-in `parts/` presets (`sky`, `ocean`/`buoyancy`, GPU `particles`, SIMD128 `nn` MLP, `net` rollback), `SlabRuntime`, and `inspect.ts` glass-box CLI. |
 | **`hull-verify-gpu`** | [skills/hull-verify-gpu/SKILL.md](skills/hull-verify-gpu/SKILL.md) | Ordered fail-closed verification (`Tier 0`: `<5 ms` `hull check --budget` & `hull check --wgsl --json` -> `Tier 1`: `hull vqa` pixel/SSIM/seam/tiling oracles + contact-sheet inspection -> `Tier 2`: `hull-vite perf` 120 Hz Retina soak & GPU leak gate) plus concrete anti-pattern triage. |
 
 ## Related Repositories
 
 - [`hull-lang/hull`](https://github.com/hull-lang/hull) — Monorepo: Zig 0.16 compiler (`packages/`), `@hull-lang/sdk` (`js/hull-sdk`), `@hull-lang/vite` (`js/hull-vite`), and pure-`.hull` `hull-3d`, `hull-physics`, `hull-charts` (`libs/`)
+- [`hull-lang/hull-engine`](https://github.com/hull-lang/hull-engine) — Opt-in deterministic SoA game engine layer (`@hull-lang/engine`)
 - [`hull-lang/hull-site`](https://github.com/hull-lang/hull-site) — [`hull-lang.org`](https://hull-lang.org) live WebGPU lander & visual `/docs`
 
 ## License
